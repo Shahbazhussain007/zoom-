@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A clean and simple daily task tracker.">
+  <title>FocusFlow — Daily Task Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">F</span><span>focusflow<span class="brand-dot">.</span></span></a>
+      <p class="side-label">WORKSPACE</p>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="nav-link active" href="#tasks"><span>▦</span> My tasks</a>
+        <a class="nav-link" href="#today"><span>◷</span> Today</a>
+        <a class="nav-link" href="#completed"><span>✓</span> Completed</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="quote-card"><span class="quote-icon">✦</span><p>Small steps every day lead to big results.</p><small>YOUR DAILY REMINDER</small></div>
+        <div class="profile"><div class="avatar">S</div><div><strong>My workspace</strong><small>Free plan</small></div><span class="more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="tasks">
+      <header class="topbar"><div class="breadcrumb">Workspace <span>/</span> My tasks</div><div class="top-actions"><span class="today-date" id="todayDate"></span><button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">☾</button></div></header>
+      <section class="welcome">
+        <div><p class="eyebrow">YOUR PERSONAL PRODUCTIVITY SPACE</p><h1>Make today <span>count.</span></h1><p class="subheading">A little progress each day adds up to big results.</p></div>
+        <div class="welcome-art" aria-hidden="true"><div class="sun"></div><div class="art-line line-one"></div><div class="art-line line-two"></div><div class="art-star">✳</div></div>
+      </section>
+
+      <section class="stats-grid" aria-label="Task statistics">
+        <article class="stat-card"><div class="stat-top"><span>Total tasks</span><span class="stat-icon purple">▤</span></div><strong id="totalCount">0</strong><small>All your tasks</small></article>
+        <article class="stat-card"><div class="stat-top"><span>In progress</span><span class="stat-icon orange">◷</span></div><strong id="progressCount">0</strong><small>Keep the momentum</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-icon green">✓</span></div><strong id="completedCount">0</strong><small>You're doing great</small></article>
+      </section>
+
+      <section class="task-section" id="today">
+        <div class="section-heading"><div><p class="eyebrow">STAY ON TRACK</p><h2>Your tasks</h2></div><button class="add-button" id="addTaskBtn">＋ <span>Add a task</span></button></div>
+        <form class="task-form" id="taskForm">
+          <input id="taskInput" type="text" maxlength="90" placeholder="What do you need to get done?" aria-label="New task" required>
+          <select id="priorityInput" aria-label="Task priority"><option value="medium">Medium</option><option value="high">High</option><option value="low">Low</option></select>
+          <button type="submit">Add task</button>
+        </form>
+        <div class="filters"><div class="filter-tabs" role="group" aria-label="Filter tasks"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="active">Active</button><button class="filter" data-filter="completed">Completed</button></div><span id="taskSummary">0 tasks</span></div>
+        <div class="task-list" id="taskList"></div>
+        <div class="empty-state" id="emptyState"><div class="empty-icon">✦</div><h3>Nothing on your list</h3><p>Add a task and make today productive.</p></div>
+      </section>
+      <footer>Made with focus <span>♥</span> — FocusFlow</footer>
+    </main>
+  </div>
+</body>
+</html>
