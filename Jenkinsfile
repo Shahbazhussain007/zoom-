@@ -41,7 +41,7 @@ pipeline {
                         error('Enter the EC2 Public IPv4 address in Build with Parameters.')
                     }
                     if (!params.EC2_USER?.trim()) {
-                        error('EC2_USER is required. Use ubuntu for Ubuntu EC2.')
+                        error('EC2_USER is required. Use ec2-user for Amazon Linux.')
                     }
                 }
             }
@@ -73,14 +73,14 @@ NGINX
                         scp -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$WORKSPACE/.ssh/known_hosts" "$WORKSPACE/zoom1-nginx.conf" "$EC2_USER@$EC2_HOST:/tmp/zoom1-nginx.conf"
 
                         ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$WORKSPACE/.ssh/known_hosts" "$EC2_USER@$EC2_HOST" \
-                          "sudo apt-get update -y && sudo apt-get install -y nginx && sudo mkdir -p '$DEPLOY_DIR'"
+                          "sudo dnf install -y nginx && sudo mkdir -p '$DEPLOY_DIR'"
 
                         tar --exclude='.git' --exclude='Jenkinsfile' --exclude='zoom1-nginx.conf' -czf - . | \
                           ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$WORKSPACE/.ssh/known_hosts" "$EC2_USER@$EC2_HOST" \
-                          "sudo tar -xzf - -C '$DEPLOY_DIR' && sudo chown -R www-data:www-data '$DEPLOY_DIR' && sudo chmod -R a+rX '$DEPLOY_DIR'"
+                          "sudo tar -xzf - -C '$DEPLOY_DIR' && sudo chown -R nginx:nginx '$DEPLOY_DIR' && sudo chmod -R a+rX '$DEPLOY_DIR'"
 
                         ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$WORKSPACE/.ssh/known_hosts" "$EC2_USER@$EC2_HOST" \
-                          "sudo install -m 644 /tmp/zoom1-nginx.conf /etc/nginx/sites-available/zoom1 && sudo ln -sfn /etc/nginx/sites-available/zoom1 /etc/nginx/sites-enabled/zoom1 && sudo rm -f /etc/nginx/sites-enabled/default && sudo nginx -t && sudo systemctl enable --now nginx && sudo systemctl reload nginx"
+                          "sudo install -m 644 /tmp/zoom1-nginx.conf /etc/nginx/conf.d/zoom1.conf && sudo nginx -t && sudo systemctl enable --now nginx && sudo systemctl reload nginx"
                     '''
                 }
             }
