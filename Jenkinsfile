@@ -1,3 +1,5 @@
+[Reading 108 lines from start (total: 108 lines, 0 remaining)]
+
 pipeline {
     agent any
 
@@ -54,7 +56,7 @@ pipeline {
                         set -eu
                         mkdir -p "$WORKSPACE/.ssh"
                         chmod 700 "$WORKSPACE/.ssh"
-                        ssh-keyscan -H "$EC2_HOST" >> "$WORKSPACE/.ssh/known_hosts" 2>/dev/null
+                        ssh-keyscan -t ed25519,ecdsa,rsa -H "$EC2_HOST" >> "$WORKSPACE/.ssh/known_hosts" 2>/dev/null
                         chmod 600 "$WORKSPACE/.ssh/known_hosts"
 
                         cat > "$WORKSPACE/zoom1-nginx.conf" <<'NGINX'
@@ -70,16 +72,16 @@ server {
 }
 NGINX
 
-                        scp -o BatchMode=yes -o StrictHostKeyChecking=yes "$WORKSPACE/zoom1-nginx.conf" "$EC2_USER@$EC2_HOST:/tmp/zoom1-nginx.conf"
+                        scp -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$WORKSPACE/.ssh/known_hosts" "$WORKSPACE/zoom1-nginx.conf" "$EC2_USER@$EC2_HOST:/tmp/zoom1-nginx.conf"
 
-                        ssh -o BatchMode=yes -o StrictHostKeyChecking=yes "$EC2_USER@$EC2_HOST" \
+                        ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$WORKSPACE/.ssh/known_hosts" "$EC2_USER@$EC2_HOST" \
                           "sudo apt-get update -y && sudo apt-get install -y nginx && sudo mkdir -p '$DEPLOY_DIR'"
 
                         tar --exclude='.git' --exclude='Jenkinsfile' --exclude='zoom1-nginx.conf' -czf - . | \
-                          ssh -o BatchMode=yes -o StrictHostKeyChecking=yes "$EC2_USER@$EC2_HOST" \
+                          ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$WORKSPACE/.ssh/known_hosts" "$EC2_USER@$EC2_HOST" \
                           "sudo tar -xzf - -C '$DEPLOY_DIR' && sudo chown -R www-data:www-data '$DEPLOY_DIR' && sudo chmod -R a+rX '$DEPLOY_DIR'"
 
-                        ssh -o BatchMode=yes -o StrictHostKeyChecking=yes "$EC2_USER@$EC2_HOST" \
+                        ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$WORKSPACE/.ssh/known_hosts" "$EC2_USER@$EC2_HOST" \
                           "sudo install -m 644 /tmp/zoom1-nginx.conf /etc/nginx/sites-available/zoom1 && sudo ln -sfn /etc/nginx/sites-available/zoom1 /etc/nginx/sites-enabled/zoom1 && sudo rm -f /etc/nginx/sites-enabled/default && sudo nginx -t && sudo systemctl enable --now nginx && sudo systemctl reload nginx"
                     '''
                 }
@@ -106,3 +108,5 @@ NGINX
         }
     }
 }
+
+[executed on device: DESKTOP-712AT41 (fe24e8bb-38e4-489d-bcea-42703fb2a603)]
