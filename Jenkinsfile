@@ -7,12 +7,12 @@ pipeline {
     }
 
     parameters {
-        string(name: 'EC2_HOST', defaultValue: '', description: 'EC2 Public IPv4 address or public DNS')
-        string(name: 'EC2_USER', defaultValue: 'ubuntu', description: 'Ubuntu EC2 SSH user')
+        string(name: 'EC2_HOST', defaultValue: '13.206.243.52', description: 'EC2 Public IPv4 address or public DNS')
+        string(name: 'EC2_USER', defaultValue: 'ec2-user', description: 'EC2 SSH user')
     }
 
     environment {
-        SSH_CREDENTIALS_ID = 'ec2-ssh-key'
+        SSH_CREDENTIALS_ID = '12345'
         DEPLOY_DIR = '/var/www/zoom1'
     }
 
