@@ -1,5 +1,3 @@
-[Reading 108 lines from start (total: 108 lines, 0 remaining)]
-
 pipeline {
     agent any
 
@@ -108,5 +106,7 @@ NGINX
         }
     }
 }
+
+[executed on device: DESKTOP-712AT41 (fe24e8bb-38e4-489d-bcea-42703fb2a603)]
 
 [executed on device: DESKTOP-712AT41 (fe24e8bb-38e4-489d-bcea-42703fb2a603)]
