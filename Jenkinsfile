@@ -106,7 +106,3 @@ NGINX
         }
     }
 }
-
-[executed on device: DESKTOP-712AT41 (fe24e8bb-38e4-489d-bcea-42703fb2a603)]
-
-[executed on device: DESKTOP-712AT41 (fe24e8bb-38e4-489d-bcea-42703fb2a603)]
